@@ -772,7 +772,7 @@ def execute_LocateMostDownstreamPoints(network_shp, links_table, RID_field, data
         insert.insertRow([shape, point.id])
     del insert
 
-def execute_PlacePointsAlongReaches(network_shp, links_table, RID_field, interval, output_pt):
+def execute_PlacePointsAlongReaches(network_shp, links_table, RID_field, interval, output_pts):
 
     network = RiverNetwork()
     network.dict_attr_fields['id'] = RID_field
@@ -781,8 +781,16 @@ def execute_PlacePointsAlongReaches(network_shp, links_table, RID_field, interva
     newpoints = Points_collection(network, "newpts")
 
     network.placePointsAtRegularInterval(interval, newpoints)
+    try:
+        tmp_point = gc.CreateScratchName("tmp_point", data_type="ArcInfoTable", workspace="in_memory")
+        newpoints.save_points(tmp_point)
+        arcpy.MakeRouteEventLayer_lr(network_shp, RID_field, tmp_point,
+                                     RID_field + " POINT MEAS", "pts_lyr")
+        arcpy.CopyFeatures_management("pts_lyr", output_pts)
+    finally:
+        gc.CleanAllTempFiles()
 
-    newpoints.save_points(output_pt)
+
 
 def execute_OrderTreeByFlowAcc(network_shp, links_table, RID_field, datapoints, id_field_pts, RID_field_pts, Distance_field_pts, flow_acc_field, output_field = "order"):
     network = RiverNetwork()

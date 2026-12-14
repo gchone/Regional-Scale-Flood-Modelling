@@ -43,9 +43,9 @@ class PlacePointsAlongReaches(object):
             parameterType="Required",
             direction="Input")
         param_output_pt = arcpy.Parameter(
-            displayName="Output: Point table",
+            displayName="Output: Points feature class",
             name="output_pt",
-            datatype="GPTableView",
+            datatype="DEFeatureClass",
             parameterType="Required",
             direction="Output")
 
