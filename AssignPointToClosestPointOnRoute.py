@@ -182,16 +182,19 @@ def execute_AssignPointToClosestPointOnRoute(points, list_fields_to_keep, routes
         total_fields_list = [str(f.name) for f in arcpy.ListFields(temp_onroutespts)]
         onroute_fields_names = [str(f.name) for f in arcpy.ListFields(points_onroute)]
         #data_fields_names = [str(f.name) for f in arcpy.ListFields("points_lyr")]
-        fields_to_keep = total_fields_list[1:len(onroute_fields_names)]
+        fields_to_keep = total_fields_list[1:len(onroute_fields_names)] # Don't take the first field (OID) and the last fields (NEAR_FID and NEAR_DIST)
+        if "Shape" in fields_to_keep:
+            fields_to_keep.remove("Shape")
 
         for field in list_fields_to_keep:
             fields_to_keep.append(arcpy.Describe(points).basename + "_" + field)
-
         nparray_res = arcpy.da.FeatureClassToNumPyArray(temp_onroutespts, fields_to_keep)
 
 
         # rename fields
         wanted_fields_name = onroute_fields_names[1:]
+        if "Shape" in wanted_fields_name:
+            wanted_fields_name.remove("Shape")
         for field in list_fields_to_keep:
             wanted_fields_name.append(field)
 
@@ -206,4 +209,3 @@ def execute_AssignPointToClosestPointOnRoute(points, list_fields_to_keep, routes
 
     arcpy.Delete_management("points_lyr")
     arcpy.Delete_management("onroute_lyr")
-
