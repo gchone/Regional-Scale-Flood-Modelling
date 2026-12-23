@@ -158,7 +158,7 @@ class WidthPostProc(object):
         param_width_distance.parameterDependencies = [param_widthdata.name]
         param_width_distance.value = "Distance_m"
         param_width_field.parameterDependencies = [param_widthdata.name]
-        param_width_field.value = "Width_m"
+        param_width_field.value = "Width"
         param_datapoints.value = os.path.join(project_path, "WaterSurface.gdb", "smoothed_pts")
         param_id_field_datapts.parameterDependencies = [param_datapoints.name]
         param_id_field_datapts.value = "ObjectID_1"

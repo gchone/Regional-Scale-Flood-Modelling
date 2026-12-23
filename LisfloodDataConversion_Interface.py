@@ -172,7 +172,7 @@ class LisfloodDataConversion(object):
         param_bathy_dist_field.value = "MEAS"
         param_width_pts.value = os.path.join(project_root, "Width.gdb", "width_postpro")
         param_width_value_field.parameterDependencies = [param_width_pts.name]
-        param_width_value_field.value = "Width_m"
+        param_width_value_field.value = "Width"
         param_width_RID_field.parameterDependencies = [param_width_pts.name]
         param_width_RID_field.value = "RID"
         param_width_dist_field.parameterDependencies = [param_width_pts.name]

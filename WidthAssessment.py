@@ -552,7 +552,7 @@ def execute_largeurpartransect(streamnetwork, idfield, riverbed, ineffarea, maxw
         transectsauxpointsdemesure(streamnetwork, idfield, cspoints, csfield, distfield,
                                    maxwidth, riverbanks, transects)
 
-        widthfield = "Width_m"  # HARDCODED
+        widthfield = "Width"  # HARDCODED
         largeurdestransects(streamnetwork, transects, widthfield)
 
         nx = 2  # Nombre de croisements tolérés

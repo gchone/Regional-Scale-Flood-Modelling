@@ -179,7 +179,7 @@ class AssignPointToClosestPointOnRoute(object):
 
             if parameters[0].valueAsText == "Width to D4":
                 parameters[1].value = os.path.join(project_path, "Lisflood_inputs.gdb", "width_on_mainroute")
-                parameters[2].value = "Width_m"
+                parameters[2].value = "Width"
                 parameters[3].value = "MEAN"
                 parameters[4].value = os.path.join(project_path, "Lisflood_inputs.gdb", "routesD4")
                 parameters[5].value = "RID"

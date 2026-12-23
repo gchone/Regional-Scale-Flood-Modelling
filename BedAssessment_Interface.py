@@ -127,7 +127,7 @@ class BedAssessment(object):
         param_points_Qfield.parameterDependencies = [param_points.name]
         param_points_Qfield.value = "computedQLiDAR"
         param_points_Wfield.parameterDependencies = [param_points.name]
-        param_points_Wfield.value = "Width_m"
+        param_points_Wfield.value = "Width"
         param_points_WSfield.parameterDependencies = [param_points.name]
         param_points_WSfield.value = "zws_smoothed"
         param_points_DEMfield.parameterDependencies = [param_points.name]
